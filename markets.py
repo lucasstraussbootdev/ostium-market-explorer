@@ -1,4 +1,5 @@
 import requests
+import questionary
 
 PRICE_API_URL = "https://builder.ostium.io/v1/prices"
 
@@ -141,4 +142,26 @@ def view_all_markets():
             print(f" - {market}")
 
 def search_by_category():
-    pass
+    categories = []
+
+    for market in MARKETS.values():
+        category = market["category"]
+
+        if category not in categories:
+            categories.append(category)
+
+    chosen_category = questionary.select(
+        "Choose a category:",
+        choices=categories,
+    ).ask()
+
+    print()
+
+    print(f"\n{chosen_category} Markets")
+    print("-" * (len(chosen_category) + 8))
+
+    for market in MARKETS.values():
+        if market["category"] == chosen_category:
+            print(f"• {market['name']}")
+            print(f"  {market['description']}")
+            print()
